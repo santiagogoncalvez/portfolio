@@ -38,7 +38,7 @@ const EXPERIENCE = [
 <div class="flex flex-col">
    {
       EXPERIENCE.map(({ role, company, period, description }) => (
-         <article class="experience-item opacity-0 group flex items-start justify-between gap-6 py-4 sm:px-4 px-0 rounded-xl hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-colors duration-300">
+         <article class="experience-item opacity-0 group flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-6 py-4 sm:px-4 px-0 rounded-xl hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-colors duration-300">
             <div class="flex flex-col gap-1 min-w-0">
                <h3 class="text-base font-medium text-bg-elevated dark:text-gray-100 tracking-tight">
                   {role}
@@ -50,7 +50,7 @@ const EXPERIENCE = [
                   {description}
                </p>
             </div>
-            <span class="text-sm text-text-muted dark:text-text-highlighted whitespace-nowrap shrink-0 tabular-nums text-right">
+            <span class="text-sm text-text-muted dark:text-text-highlighted whitespace-nowrap shrink-0 tabular-nums text-left sm:text-right">
                {period}
             </span>
          </article>
