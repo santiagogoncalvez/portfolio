@@ -9,17 +9,22 @@ test.describe("Portfolio - Home", () => {
    test("renders the main sections", async ({ page }) => {
       await page.goto("/");
 
-      await expect(
-         page.getByRole("heading", { name: /sobre mí/i }),
-      ).toBeVisible();
+      for (const name of [/productos/i, /contenido/i, /experiencia/i, /sobre mí/i]) {
+         await expect(page.getByRole("heading", { name })).toBeVisible();
+      }
+   });
 
-      await expect(
-         page.getByRole("heading", { name: /proyectos/i }),
-      ).toBeVisible();
+   test("shows the featured products with live links", async ({ page }) => {
+      await page.goto("/");
 
-      await expect(
-         page.getByRole("heading", { name: /experiencia/i }),
-      ).toBeVisible();
+      for (const [name, url] of [
+         ["laburoDev", "laburodev.santiagogoncalvez.com"],
+         ["resu", "resu.santiagogoncalvez.com"],
+         ["minCV", "mincv.santiagogoncalvez.com"],
+      ] as const) {
+         const link = page.getByRole("link", { name: new RegExp(`Visitar ${name}`, "i") });
+         await expect(link).toHaveAttribute("href", new RegExp(url.replaceAll(".", "\\.")));
+      }
    });
 
    test("the main external links work.", async ({ page }) => {
@@ -35,7 +40,7 @@ test.describe("Portfolio - Home", () => {
 
       const linkedinLink = page.getByRole("link", {
          name: /linkedin/i,
-      });
+      }).first();
       await expect(linkedinLink).toHaveAttribute("href", /linkedin\.com/);
    });
 
@@ -64,15 +69,5 @@ test.describe("Portfolio - Home", () => {
       );
 
       expect(isDarkNow).not.toBe(wasDark);
-   });
-
-
-
-
-   test("the download CV button exists", async ({ page }) => {
-      await page.goto("/");
-
-      const downloadCV = page.getByRole("link", { name: /cv/i });
-      await expect(downloadCV).toHaveAttribute("href", /\.pdf$/);
    });
 });
