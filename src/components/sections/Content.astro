@@ -3,13 +3,9 @@ import Subtitle from "@shared/Subtitle.astro";
 import Play from "@icons/Play.astro";
 import ExternalLink from "@icons/ExternalLink.astro";
 import LinkedIn from "@icons/LinkedIn.astro";
-import YouTube from "@icons/YouTube.astro";
-import Instagram from "@icons/Instagram.astro";
-import TikTok from "@icons/TikTok.astro";
-import Reddit from "@icons/Reddit.astro";
 import { get } from "node:https";
 import { youtubeFeedUrl } from "@/constants/site.mjs";
-import { linkedIn, youTube, instagram, tikTok, reddit } from "@/constants/contact.mjs";
+import { linkedIn, youTube } from "@/constants/contact.mjs";
 
 type Video = { id: string; title: string; published: string };
 
@@ -60,14 +56,6 @@ try {
 } catch {
    videos = [];
 }
-
-const socials = [
-   { href: linkedIn, label: "LinkedIn", Icon: LinkedIn },
-   { href: youTube, label: "YouTube", Icon: YouTube },
-   { href: instagram, label: "Instagram", Icon: Instagram },
-   { href: tikTok, label: "TikTok", Icon: TikTok },
-   { href: reddit, label: "Reddit", Icon: Reddit },
-];
 ---
 
 <div class="flex flex-row justify-between items-end flex-wrap gap-4">
@@ -142,23 +130,6 @@ const socials = [
       </p>
    )
 }
-
-<nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Redes">
-   {
-      socials.map(({ href, label, Icon }) => (
-         <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="social-link flex items-center gap-2 text-sm text-border-strong dark:text-text hover:text-bg-elevated dark:hover:text-title transition-colors duration-300"
-            aria-label={`Perfil de ${label}`}
-         >
-            <Icon class="size-4" />
-            <span>{label}</span>
-         </a>
-      ))
-   }
-</nav>
 
 <script>
    import { animate, stagger, inView } from "motion";
