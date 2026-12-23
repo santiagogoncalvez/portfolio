@@ -4,7 +4,6 @@ import ExternalLink from "@icons/ExternalLink.astro";
 import { Image } from "astro:assets";
 import {
    featuredProducts,
-   otherProducts,
    allReposUrl,
 } from "@/constants/products.mjs";
 
@@ -76,28 +75,6 @@ const covers: Record<string, ImageMetadata> = {
 </div>
 
 <div class="flex flex-col">
-   {
-      otherProducts.map(({ title, description, repo }) => (
-         <a
-            href={repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="other-product opacity-0 group flex items-center justify-between gap-4 sm:px-4 px-0 py-3 rounded-xl hover:bg-black/[0.03] dark:hover:bg-white/[0.03] transition-colors duration-300"
-            aria-label={`Ver repositorio de ${title}`}
-         >
-            <div class="flex sm:flex-row flex-col sm:items-baseline sm:gap-3 gap-1 min-w-0">
-               <span class="text-sm font-medium text-bg-elevated dark:text-gray-100 shrink-0">
-                  {title}
-               </span>
-               <span class="text-sm text-border-strong dark:text-text truncate">
-                  {description}
-               </span>
-            </div>
-            <ExternalLink class="size-4 shrink-0 text-text-muted dark:text-text-highlighted group-hover:text-bg-elevated dark:group-hover:text-title transition-colors duration-300" />
-         </a>
-      ))
-   }
-
    <a
       href={allReposUrl}
       target="_blank"
@@ -113,7 +90,6 @@ const covers: Record<string, ImageMetadata> = {
    import { animate, stagger, inView } from "motion";
 
    const cards = document.querySelectorAll(".product-card");
-   const rows = document.querySelectorAll(".other-product");
 
    inView(
       cards[0],
@@ -122,18 +98,6 @@ const covers: Record<string, ImageMetadata> = {
             cards,
             { opacity: [0, 1], y: [16, 0] },
             { delay: stagger(0.06), duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-         );
-      },
-      { amount: 0.1 },
-   );
-
-   inView(
-      rows[0],
-      () => {
-         animate(
-            rows,
-            { opacity: [0, 1], y: [8, 0] },
-            { delay: stagger(0.03), duration: 0.3 },
          );
       },
       { amount: 0.1 },

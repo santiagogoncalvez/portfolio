@@ -28,22 +28,4 @@ export const featuredProducts = [
    },
 ];
 
-export const otherProducts = [
-   {
-      title: "youtube-transcript-plus",
-      description: "Transcripciones de YouTube con metadata, en TypeScript.",
-      repo: "https://github.com/santiagogoncalvez/youtube-transcript-plus",
-   },
-   {
-      title: "proyectos-tools",
-      description: "Herramientas y automatizaciones de línea de comandos.",
-      repo: "https://github.com/santiagogoncalvez/proyectos-tools",
-   },
-   {
-      title: "admin-dashboard",
-      description: "Panel full-stack con Next.js, PostgreSQL y NextAuth.",
-      repo: "https://github.com/santiagogoncalvez/admin-dashboard",
-   },
-];
-
 export const allReposUrl = "https://github.com/santiagogoncalvez?tab=repositories";
