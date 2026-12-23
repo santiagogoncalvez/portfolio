@@ -20,6 +20,12 @@ const fetchText = (url: string): Promise<string> =>
             headers: { connection: "close", "user-agent": "Mozilla/5.0" },
          },
          (res) => {
+            if (res.statusCode !== 200) {
+               res.resume();
+               reject(new Error(`status ${res.statusCode}`));
+               return;
+            }
+
             let data = "";
             res.setEncoding("utf8");
             res.on("data", (chunk) => (data += chunk));
@@ -30,12 +36,32 @@ const fetchText = (url: string): Promise<string> =>
       req.setTimeout(10_000, () => req.destroy(new Error("timeout")));
    });
 
+// YouTube devuelve 503 de forma transitoria (límite temporal): reintentar
+// con backoff para no dejar la sección vacía por un fallo puntual del build.
+const sleep = (ms: number) =>
+   new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+const fetchTextWithRetry = async (url: string): Promise<string> => {
+   let lastError: unknown;
+
+   for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+         return await fetchText(url);
+      } catch (error) {
+         lastError = error;
+         await sleep(2000 * 2 ** attempt);
+      }
+   }
+
+   throw lastError;
+};
+
 // Últimos 3 videos del canal, tomados del feed RSS en build time.
 // Si el feed no responde, el build no falla: la sección queda sin videos.
 let videos: Video[] = [];
 
 try {
-   const xml = await fetchText(youtubeFeedUrl);
+   const xml = await fetchTextWithRetry(youtubeFeedUrl);
 
    const decode = (text: string) =>
       text
