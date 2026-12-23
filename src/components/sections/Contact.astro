@@ -59,7 +59,7 @@ import { mail, linkedIn } from "@/constants/contact.mjs";
          </div>
 
          <div
-            class="contact-content opacity-0 flex flex-col items-center justify-center gap-4"
+            class="contact-content opacity-0 flex flex-wrap items-center justify-center gap-4"
          >
             <CtaButton
                class="rounded-full px-5 py-2.5 md:text-lg text-base"
@@ -69,7 +69,11 @@ import { mail, linkedIn } from "@/constants/contact.mjs";
                Escribime
             </CtaButton>
 
-            <CtaButtonInner href={linkedIn} target="_blank">
+            <CtaButtonInner
+               class="rounded-full px-5 py-2.5 md:text-lg text-base border border-transparent"
+               href={linkedIn}
+               target="_blank"
+            >
                <LinkedInIcon class="size-5" />
                LinkedIn
             </CtaButtonInner>
