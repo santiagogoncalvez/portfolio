@@ -2,8 +2,6 @@
 import PrincipalTitle from "@shared/PrincipalTitle.astro";
 import HeroDescription from "./HeroDescription.astro";
 import HeroNav from "./HeroNav.astro";
-import { Image } from "astro:assets";
-import profile from "@assets/profile/santiago-goncalvez.png";
 ---
 
 <div class="w-full sm:pt-20 pt-14">
@@ -27,15 +25,15 @@ import profile from "@assets/profile/santiago-goncalvez.png";
       </div>
 
       <div class="animate-item relative opacity-0 shrink-0">
-         <Image
-            src={profile}
+         <!-- Foto de perfil por URL: se actualiza sola desde GitHub -->
+         <img
+            src="https://github.com/santiagogoncalvez.png"
             alt="Santiago Goncalvez"
             width={160}
             height={160}
-            sizes="(max-width: 767px) 112px, 160px"
-            format="webp"
-            quality={85}
-            class="size-28 sm:size-40 m-0 rounded-2xl object-cover"
+            loading="eager"
+            decoding="async"
+            class="size-32 sm:size-56 m-0 rounded-2xl object-cover"
          />
       </div>
    </div>
