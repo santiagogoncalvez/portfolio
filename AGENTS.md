@@ -73,6 +73,13 @@ public/         estáticos servidos tal cual
 
 ## Convenciones
 
+- **Estilo de copy y UI (regla de Santiago)**:
+  - Nada de texto todo en mayúsculas (se lee como generado por IA). Punto verde sutil
+    (o blanco) para estados, no "EN PRODUCCIÓN".
+  - Nunca guiones largos (—) ni punto medio (·). Usar guion común (-), coma o punto.
+  - Copys muy simples, cortos y directos. Que se entiendan sin jerga y se
+    complementen con lo visual.
+  - Estética minimalista en blanco y negro; el color solo como acento mínimo.
 - Alias de imports (en `astro.config.mjs` y `tsconfig.json`): `@`, `@components`,
   `@sections`, `@shared`, `@icons`, `@assets`, `@styles`, `@scripts`, `@constants`.
 - Indentación con 3 espacios en `.astro`, `.mjs`, `.ts` y configs.
