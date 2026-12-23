@@ -8,17 +8,18 @@ import {
 interface Props {
    class?: string;
    isChatIntent?: boolean; // Cambiado de isCharla
+   href?: string; // Si se pasa, el CTA va a ese link en vez de WhatsApp
 }
 
-const {isChatIntent = false } = Astro.props;
+const { isChatIntent = false, href } = Astro.props;
 
-const url = isChatIntent ? whatsappUrlchatMessage : whatsappUrlprojectMessage;
+const url = href ?? (isChatIntent ? whatsappUrlchatMessage : whatsappUrlprojectMessage);
 ---
 
 <a
    href={url}
-   target="_blank"
-   rel="noopener noreferrer"
+   target={url.startsWith("http") ? "_blank" : undefined}
+   rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
    class=`flex items-center justify-center gap-2
           font-medium
           px-4 py-1.5

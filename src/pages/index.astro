@@ -2,50 +2,43 @@
 import Layout from "../layouts/Layout.astro";
 
 import SectionContainer from "../components/shared/SectionContainer.astro";
-import Projects from "../components/sections/Projects/Projects.astro";
-// import AboutMe from "../components/sections/AboutMe.astro";
+import Main from "@/components/shared/Main.astro";
 
 import Hero from "../components/sections/Hero/Hero.astro";
-import Services from "@/components/sections/Services.astro";
+import Products from "@/components/sections/Products/Products.astro";
+import Content from "@/components/sections/Content.astro";
+import Experience from "@/components/sections/Experience.astro";
+import AboutMe from "@/components/sections/AboutMe.astro";
 import Contact from "@/components/sections/Contact.astro";
-import Testimonies from "@/components/sections/Testimonies.astro";
-import Process from "@/components/sections/Process.astro";
-import Main from "@/components/shared/Main.astro";
 ---
 
 <Layout
-   title="Santiago Goncalvez | Páginas web que convierten clientes"
-   description="Desarrollador de páginas web especializado en plataformas de alta velocidad. Creo sitios modernos para que tus clientes te encuentren en Google y te contacten."
+   title="Santiago Goncalvez | Desarrollador Full Stack y creador de productos con IA"
+   description="Desarrollador Full Stack especializado en frontend. Construyo productos web con IA, como laburoDev, resu y minCV, y comparto lo que aprendo."
 >
    <Main>
       <SectionContainer>
          <Hero />
       </SectionContainer>
 
-      <SectionContainer id="soluciones">
-         <Services />
+      <SectionContainer id="productos">
+         <Products />
       </SectionContainer>
 
-      <SectionContainer id="mi-proceso">
-         <Process />
+      <SectionContainer id="contenido">
+         <Content />
       </SectionContainer>
 
-      <SectionContainer id="proyectos">
-         <Projects />
+      <SectionContainer id="experiencia">
+         <Experience />
       </SectionContainer>
 
-      <SectionContainer id="testimonios">
-         <Testimonies />
-      </SectionContainer>
-
-      <!-- <SectionContainer id="sobre-mi">
+      <SectionContainer id="sobre-mi">
          <AboutMe />
-      </SectionContainer> -->
+      </SectionContainer>
 
       <SectionContainer id="contacto">
          <Contact />
       </SectionContainer>
    </Main>
-
-   <!-- <KeyboardManager /> -->
 </Layout>

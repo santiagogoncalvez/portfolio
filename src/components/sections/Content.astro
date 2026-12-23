@@ -1,0 +1,159 @@
+---
+import Subtitle from "@shared/Subtitle.astro";
+import Play from "@icons/Play.astro";
+import LinkedIn from "@icons/LinkedIn.astro";
+import YouTube from "@icons/YouTube.astro";
+import Instagram from "@icons/Instagram.astro";
+import TikTok from "@icons/TikTok.astro";
+import Reddit from "@icons/Reddit.astro";
+import { get } from "node:https";
+import { youtubeFeedUrl } from "@/constants/site.mjs";
+import { linkedIn, youTube, instagram, tikTok, reddit } from "@/constants/contact.mjs";
+
+type Video = { id: string; title: string; published: string };
+
+// node:https en vez de fetch: undici deja un handle abierto que crashea el
+// cierre del proceso de build en Windows (assertion de libuv en async.c).
+const fetchText = (url: string): Promise<string> =>
+   new Promise((resolve, reject) => {
+      const req = get(
+         url,
+         {
+            agent: false,
+            headers: { connection: "close", "user-agent": "Mozilla/5.0" },
+         },
+         (res) => {
+            let data = "";
+            res.setEncoding("utf8");
+            res.on("data", (chunk) => (data += chunk));
+            res.on("end", () => resolve(data));
+         },
+      );
+      req.on("error", reject);
+      req.setTimeout(10_000, () => req.destroy(new Error("timeout")));
+   });
+
+// Últimos 3 videos del canal, tomados del feed RSS en build time.
+// Si el feed no responde, el build no falla: la sección queda sin videos.
+let videos: Video[] = [];
+
+try {
+   const xml = await fetchText(youtubeFeedUrl);
+
+   const decode = (text: string) =>
+      text
+         .replace(/&amp;/g, "&")
+         .replace(/&quot;/g, '"')
+         .replace(/&#39;/g, "'")
+         .replace(/&lt;/g, "<")
+         .replace(/&gt;/g, ">");
+
+   videos = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
+      .map(([, entry]) => ({
+         id: entry.match(/<yt:videoId>([^<]*)<\/yt:videoId>/)?.[1] ?? "",
+         title: decode(entry.match(/<title>([^<]*)<\/title>/)?.[1] ?? ""),
+         published: entry.match(/<published>([^<]*)<\/published>/)?.[1] ?? "",
+      }))
+      .filter((video) => video.id)
+      .slice(0, 3);
+} catch {
+   videos = [];
+}
+
+const socials = [
+   { href: linkedIn, label: "LinkedIn", Icon: LinkedIn },
+   { href: youTube, label: "YouTube", Icon: YouTube },
+   { href: instagram, label: "Instagram", Icon: Instagram },
+   { href: tikTok, label: "TikTok", Icon: TikTok },
+   { href: reddit, label: "Reddit", Icon: Reddit },
+];
+---
+
+<div class="flex flex-row justify-between items-end flex-wrap gap-4">
+   <Subtitle class="flex items-center gap-x-4 group">
+      <span class="tracking-tight">Contenido</span>
+   </Subtitle>
+   <p class="text-border-strong dark:text-text">
+      Comparto lo que aprendo construyendo.
+   </p>
+</div>
+
+<div class="grid md:grid-cols-3 grid-cols-1 gap-4">
+   {
+      videos.map(({ id, title }) => (
+         <a
+            href={`https://youtu.be/${id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="video-card opacity-0 group flex flex-col rounded-2xl overflow-hidden border border-border-card-outline dark:border-border-strong/80 hover:border-border-strong/20 dark:hover:border-text-highlighted/30 transition-colors duration-300"
+            aria-label={`Ver video ${title}`}
+         >
+            <div class="aspect-video relative overflow-hidden bg-border-strong/2 dark:bg-white/[0.02]">
+               <img
+                  src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+               />
+               <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span class="flex items-center justify-center size-10 rounded-full bg-black/70 text-white">
+                     <Play class="size-5" />
+                  </span>
+               </span>
+            </div>
+            <p class="p-4 text-sm leading-snug text-bg-elevated dark:text-text">
+               {title}
+            </p>
+         </a>
+      ))
+   }
+</div>
+
+{
+   videos.length === 0 && (
+      <p class="text-sm text-border-strong dark:text-text">
+         No se pudieron cargar los videos. Mirá el canal en{" "}
+         <a class="underline" href={youTube} target="_blank" rel="noopener noreferrer">
+            YouTube
+         </a>.
+      </p>
+   )
+}
+
+<nav class="flex flex-wrap items-center gap-x-6 gap-y-3" aria-label="Redes">
+   {
+      socials.map(({ href, label, Icon }) => (
+         <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link flex items-center gap-2 text-sm text-border-strong dark:text-text hover:text-bg-elevated dark:hover:text-title transition-colors duration-300"
+            aria-label={`Perfil de ${label}`}
+         >
+            <Icon class="size-4" />
+            <span>{label}</span>
+         </a>
+      ))
+   }
+</nav>
+
+<script>
+   import { animate, stagger, inView } from "motion";
+
+   const cards = document.querySelectorAll(".video-card");
+
+   if (cards.length > 0) {
+      inView(
+         cards[0],
+         () => {
+            animate(
+               cards,
+               { opacity: [0, 1], y: [16, 0] },
+               { delay: stagger(0.06), duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+            );
+         },
+         { amount: 0.1 },
+      );
+   }
+</script>

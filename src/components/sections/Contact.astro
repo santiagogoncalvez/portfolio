@@ -1,6 +1,9 @@
 ---
 import CtaButton from "../shared/CtaButton.astro";
-import WhatsApp from "@/icons/WhatsApp.astro";
+import CtaButtonInner from "../shared/CtaButtonInner.astro";
+import MailIcon from "@icons/Mail.astro";
+import LinkedInIcon from "@icons/LinkedIn.astro";
+import { mail, linkedIn } from "@/constants/contact.mjs";
 ---
 
 <div class="w-full pb-">
@@ -44,15 +47,14 @@ import WhatsApp from "@/icons/WhatsApp.astro";
             <h2
                class="contact-content opacity-0 text-3xl md:text-5xl font-semibold text-bg-deep dark:text-title tracking-tighter text-balance"
             >
-               ¿Llevamos tu marca al siguiente nivel?
+               ¿Hablamos?
             </h2>
 
             <p
                class="contact-content opacity-0 md:text-lg text-base text-border-strong dark:text-text leading-relaxed text-balance"
             >
-               Ayudo a profesionales a crear webs que reflejan su esencia.
-               Tecnología y diseño a la altura de tu trabajo, impulsando tu
-               proyecto hacia adelante.
+               Si querés hablar de un rol, un producto o una colaboración,
+               escribime. Estoy abierto a conversar.
             </p>
          </div>
 
@@ -61,11 +63,16 @@ import WhatsApp from "@/icons/WhatsApp.astro";
          >
             <CtaButton
                class="rounded-full px-5 py-2.5 md:text-lg text-base"
-               isChatIntent
+               href={`mailto:${mail}`}
             >
-               <WhatsApp class="min-h-full min-w-auto" />
-               Agendar una charla
+               <MailIcon class="size-5" />
+               Escribime
             </CtaButton>
+
+            <CtaButtonInner href={linkedIn} target="_blank">
+               <LinkedInIcon class="size-5" />
+               LinkedIn
+            </CtaButtonInner>
          </div>
       </div>
    </div>

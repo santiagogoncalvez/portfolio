@@ -1,0 +1,77 @@
+---
+import Subtitle from "@shared/Subtitle.astro";
+
+const EXPERIENCE = [
+   {
+      role: "Product Quality & UX",
+      company: "Balatruco",
+      period: "2026 — hoy",
+      description:
+         "Equipo del juego de truco argentino con estética de Balatro. Pruebo, encuentro errores y mejoro la experiencia de juego. Más de 20.000 jugadores únicos, 60.000 partidas y 1.000 personas en Discord.",
+   },
+   {
+      role: "Full Stack Developer",
+      company: "Estudio y construcción autodidacta",
+      period: "2026 — hoy",
+      description:
+         "Backend y frontend de proyectos propios: ingreso de usuarios, sesión y permisos en resu; servidor conectado con la interfaz.",
+   },
+   {
+      role: "Content Creator & Automation",
+      company: "Independiente",
+      period: "2026 — hoy",
+      description:
+         "Contenido sobre programación y desarrollo web. Sistema propio con IA para editar y publicar. 129.000 impresiones en LinkedIn el último año.",
+   },
+];
+---
+
+<div class="flex flex-row justify-between items-end flex-wrap gap-4">
+   <Subtitle class="flex items-center gap-x-4 group">
+      <span class="tracking-tight">Experiencia</span>
+   </Subtitle>
+   <p class="text-border-strong dark:text-text">
+      Donde trabajo y lo que hago ahí.
+   </p>
+</div>
+
+<div class="flex flex-col">
+   {
+      EXPERIENCE.map(({ role, company, period, description }) => (
+         <article class="experience-item opacity-0 grid sm:grid-cols-[8rem_1fr] grid-cols-1 gap-2 sm:gap-8 py-6 border-b border-border-card-outline/60 dark:border-border-strong/40">
+            <span class="text-sm text-text-muted dark:text-text-highlighted tabular-nums">
+               {period}
+            </span>
+            <div class="flex flex-col gap-2">
+               <h3 class="text-lg font-medium text-bg-elevated dark:text-gray-100 tracking-tight">
+                  {role}
+                  <span class="text-border-strong dark:text-text font-normal">
+                     · {company}
+                  </span>
+               </h3>
+               <p class="text-sm leading-relaxed text-border-strong dark:text-text max-w-3xl">
+                  {description}
+               </p>
+            </div>
+         </article>
+      ))
+   }
+</div>
+
+<script>
+   import { animate, stagger, inView } from "motion";
+
+   const items = document.querySelectorAll(".experience-item");
+
+   inView(
+      items[0],
+      () => {
+         animate(
+            items,
+            { opacity: [0, 1], y: [12, 0] },
+            { delay: stagger(0.06), duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+         );
+      },
+      { amount: 0.1 },
+   );
+</script>

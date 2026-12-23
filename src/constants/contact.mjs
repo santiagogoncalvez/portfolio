@@ -13,5 +13,11 @@ export const whatsappUrlchatMessage = `https://wa.me/${phone}?text=${encodeURICo
 export const whatsappWithoutMessage = `https://wa.me/${phone}`;
 
 export const mail = "santiago.goncalvez.dev@gmail.com";
-export const instagram = "https://www.instagram.com/santiagogoncalvez.dev/";
+
+// Redes (orden: LinkedIn, YouTube, Instagram, TikTok, Reddit, GitHub)
+export const linkedIn = "https://www.linkedin.com/in/santiagogoncalvez";
+export const youTube = "https://www.youtube.com/@santiagogoncalvezdev";
+export const instagram = "https://www.instagram.com/santiagogoncalvezdev";
+export const tikTok = "https://www.tiktok.com/@santiagogoncalvezdev";
+export const reddit = "https://www.reddit.com/user/santiagogoncalvez/";
 export const gitHub = "https://github.com/santiagogoncalvez";
