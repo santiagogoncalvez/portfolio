@@ -8,12 +8,12 @@
           font-medium transition-all duration-300 text-center 
           
           /* Light Mode: Limpio y profesional */
-          bg-border-strong/2 text-bg-elevated 
-          hover:bg-border-strong/4 
+          bg-black/[0.03] text-bg-elevated 
+          hover:bg-black/[0.05] 
           
           /* Dark Mode: Efecto Glassmorphism */
           dark:bg-white/[0.03] dark:text-text 
-          dark:hover:bg-white/4 dark:hover:text-title 
+          dark:hover:bg-white/[0.05] dark:hover:text-title 
           
           active:scale-95 ${Astro.props.class}`}
    {...Astro.props}
